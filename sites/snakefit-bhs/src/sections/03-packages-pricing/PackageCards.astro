@@ -1,0 +1,55 @@
+---
+// PACKAGES & PRICING · the full package cards. Each package is its own file in ./packages/
+import { getCollection } from 'astro:content';
+import c from './content.json';
+interface Props { showHeading?: boolean }
+const { showHeading = true } = Astro.props;
+const packages = (await getCollection('packages')).sort((a, b) => a.data.order - b.data.order);
+const actionFor = (p: (typeof packages)[number]) => {
+  if (p.data.action === 'buy-now' && p.data.buyLink) return { label: 'Buy Now', href: p.data.buyLink, external: true };
+  if (p.data.action === 'book-vip') return { label: 'Book VIP Consultation', href: '/book#vip', external: false };
+  return { label: 'Book a Free Evaluation', href: '/book#trainer-evaluation', external: false };
+};
+---
+<section class="section" id="packages">
+  <div class="container">
+    {showHeading && (
+      <div class="section-head section-head--center">
+        <span class="eyebrow">{c.eyebrow}</span>
+        <h2>{c.headline}</h2>
+        <p class="lead">{c.intro}</p>
+      </div>
+    )}
+    <div class="grid">
+      {packages.map((p) => {
+        const a = actionFor(p);
+        return (
+          <article class={`card pkg ${p.data.featured ? 'featured' : ''}`} id={p.id}>
+            {p.data.featured && <span class="badge">Most Personal</span>}
+            <h3>{p.data.name}</h3>
+            <p class="desc">{p.data.shortDescription}</p>
+            <div class="price">{p.data.price}<small>{p.data.priceNote}</small></div>
+            <p class="best"><strong>Best for:</strong> {p.data.bestFor}</p>
+            <ul>{p.data.includes.map((i) => <li>{i}</li>)}</ul>
+            <a href={a.href} class={`btn ${p.data.featured ? 'btn--primary' : 'btn--ghost'}`} {...(a.external ? { target: '_blank', rel: 'noopener' } : {})}>{a.label}</a>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch; }
+  .pkg { padding: 30px 26px; display: flex; flex-direction: column; position: relative; scroll-margin-top: 100px; }
+  .featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 30px 60px -30px rgba(210,63,83,.5); }
+  .badge { position: absolute; top: -12px; left: 26px; background: var(--accent); color: #fff; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; }
+  .desc { color: var(--muted); font-size: .95rem; }
+  .price { font-family: var(--font-display); font-size: 2.1rem; font-weight: 800; margin: 8px 0 14px; }
+  .price small { font-family: var(--font-body); font-size: .85rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .best { font-size: .9rem; color: #d0d4da; }
+  ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; flex: 1; font-size: .93rem; }
+  li { padding-left: 24px; position: relative; }
+  li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>

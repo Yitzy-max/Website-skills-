@@ -1,0 +1,24 @@
+---
+// FREE EVALUATION & BOOKING · puts Path A and Path B together.
+import c from './content.json';
+import TrainerEvaluation from './trainer-evaluation/TrainerEvaluation.astro';
+import VipEvaluation from './vip-evaluation/VipEvaluation.astro';
+interface Props { showHeading?: boolean }
+const { showHeading = true } = Astro.props;
+---
+<section class="section section--alt" id="book">
+  <div class="container">
+    {showHeading && (
+      <div class="section-head section-head--center">
+        <span class="eyebrow">{c.eyebrow}</span>
+        <h2>{c.headline}</h2>
+        <p class="lead">{c.intro}</p>
+      </div>
+    )}
+    <div class="stack">
+      <TrainerEvaluation />
+      <VipEvaluation />
+    </div>
+  </div>
+</section>
+<style>.stack { display: grid; gap: 28px; }</style>

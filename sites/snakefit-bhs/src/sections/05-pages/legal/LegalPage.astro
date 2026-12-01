@@ -1,0 +1,14 @@
+---
+// Shared layout for Terms / Privacy / Waiver. The text lives in the .md files in this folder.
+interface Props { title: string; updated: string }
+const { title, updated } = Astro.props;
+---
+<section class="section">
+  <div class="container prose">
+    <span class="eyebrow">Legal</span>
+    <h1>{title}</h1>
+    <p class="updated">Last updated: {updated}</p>
+    <slot />
+  </div>
+</section>
+<style>.updated { color: var(--muted); font-size: .9rem; }</style>

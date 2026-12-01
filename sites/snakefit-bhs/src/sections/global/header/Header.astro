@@ -1,0 +1,84 @@
+---
+// HEADER — logo, menu with dropdowns, "Book" button, mobile menu.
+// Menu links live in ./menu.json. The Trainers dropdown fills itself from the trainer folders.
+import { getCollection } from 'astro:content';
+import menu from './menu.json';
+import site from '../../../settings/site.json';
+
+const trainers = (await getCollection('trainers')).sort((a, b) => a.data.order - b.data.order);
+const items = menu.items.map((item) => ({
+  ...item,
+  children:
+    item.children === 'AUTO_TRAINERS'
+      ? [{ label: 'All Trainers', href: '/trainers' }, ...trainers.map((t) => ({ label: t.data.name, href: `/trainers/${t.data.slug}` }))]
+      : (item.children as { label: string; href: string }[] | undefined),
+}));
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="logo">{site.shortName}<span>× BHS</span></a>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {items.map((item) => (
+          <li class={item.children ? 'has-dropdown' : ''}>
+            <a href={item.href}>{item.label}{item.children && <span class="caret" aria-hidden="true">▾</span>}</a>
+            {item.children && (
+              <ul class="dropdown">
+                {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a href={menu.cta.href} class="btn btn--primary nav-cta">{menu.cta.label}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(!!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(14,16,19,.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -.02em; }
+  .logo span { color: var(--accent); margin-left: 6px; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav > ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .nav > ul > li { position: relative; }
+  .nav > ul > li > a { display: block; padding: 10px 12px; text-decoration: none; font-weight: 600; font-size: .95rem; color: #d7dbe0; }
+  .nav > ul > li > a:hover { color: #fff; }
+  .caret { font-size: .7em; margin-left: 5px; opacity: .7; }
+  .dropdown { position: absolute; top: 100%; left: 0; min-width: 230px; list-style: none; margin: 0; padding: 8px;
+    background: var(--bg-3); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,.4);
+    opacity: 0; visibility: hidden; transform: translateY(6px); transition: .18s; }
+  .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown { opacity: 1; visibility: visible; transform: none; }
+  .dropdown a { display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; font-size: .92rem; color: #d7dbe0; }
+  .dropdown a:hover { background: var(--bg-2); color: #fff; }
+  .nav-cta { padding: 11px 20px; }
+  .menu-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+  .menu-toggle span { display: block; width: 24px; height: 2px; background: var(--text); margin: 5px 0; }
+
+  @media (max-width: 960px) {
+    .menu-toggle { display: block; }
+    .nav { position: fixed; top: 72px; left: 0; right: 0; height: calc(100dvh - 72px); background: var(--bg); flex-direction: column; align-items: stretch;
+      padding: 20px; gap: 20px; overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s; }
+    .nav.open { opacity: 1; visibility: visible; transform: none; }
+    .nav > ul { flex-direction: column; }
+    .nav > ul > li > a { font-size: 1.15rem; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+    .caret { display: none; }
+    .dropdown { position: static; opacity: 1; visibility: visible; transform: none; background: none; border: 0; box-shadow: none; padding: 4px 0 8px 12px; }
+  }
+</style>

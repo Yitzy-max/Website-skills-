@@ -1,0 +1,15 @@
+{
+  "eyebrow": "Why Trust Us",
+  "headline": "Don't take our word for it.",
+  "proofPoints": [
+    { "value": "100%", "label": "Certified coaches" },
+    { "value": "4.9★", "label": "Average Google rating" },
+    { "value": "[X] yrs", "label": "Coaching in [City]" }
+  ],
+  "testimonials": [
+    { "name": "[Client name]", "detail": "Trained with [Coach]", "quote": "[Real client review goes here. Short, specific, in their own words.]" },
+    { "name": "[Client name]", "detail": "VIP Coaching", "quote": "[Real client review goes here.]" },
+    { "name": "[Client name]", "detail": "Semi-Private", "quote": "[Real client review goes here.]" }
+  ],
+  "button": { "label": "Book Your Free Evaluation", "href": "/book" }
+}

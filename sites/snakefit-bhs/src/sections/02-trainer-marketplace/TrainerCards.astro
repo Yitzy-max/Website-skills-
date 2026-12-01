@@ -1,0 +1,52 @@
+---
+// TRAINER MARKETPLACE · the 4 trainer cards (used on homepage + /trainers).
+// Each card pulls from trainers/trainer-N/profile.md
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import c from './content.json';
+interface Props { showHeading?: boolean }
+const { showHeading = true } = Astro.props;
+const trainers = (await getCollection('trainers')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="section" id="trainers">
+  <div class="container">
+    {showHeading && (
+      <div class="section-head section-head--center">
+        <span class="eyebrow">{c.eyebrow}</span>
+        <h2>{c.headline}</h2>
+        <p class="lead">{c.intro}</p>
+      </div>
+    )}
+    <div class="grid">
+      {trainers.map((t) => (
+        <article class="card trainer">
+          <a href={`/trainers/${t.data.slug}`} class="photo-link" aria-label={`View ${t.data.name}'s profile`}>
+            {t.data.portrait
+              ? <Image src={t.data.portrait} alt={t.data.name} width={600} height={750} class="photo" />
+              : <div class="placeholder photo">Portrait photo</div>}
+          </a>
+          <div class="body">
+            <span class="specialty">{t.data.specialty}</span>
+            <h3>{t.data.name}</h3>
+            <p class="creds">{t.data.shortCredentials}</p>
+            <a href={`/trainers/${t.data.slug}`} class="btn btn--ghost">View Profile</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .trainer { overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+  .trainer:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .photo-link { display: block; }
+  .photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0; border: 0; }
+  .body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+  .specialty { color: var(--accent); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+  h3 { margin: 8px 0 6px; }
+  .creds { color: var(--muted); font-size: .9rem; flex: 1; }
+  .body .btn { align-self: flex-start; padding: 10px 20px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>

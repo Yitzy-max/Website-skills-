@@ -1,0 +1,8 @@
+{
+  "label": "Path B",
+  "headline": "VIP Consultation with [Founder Name]",
+  "text": "A free Zoom call directly with the founder to see if VIP Coaching is right for you. Pick a time below and the Zoom link goes straight to your email.",
+  "points": ["Free, 20–30 minutes", "On Zoom, from anywhere", "Zoom link + reminders sent automatically"],
+  "calendarLink": "",
+  "noCalendarText": "VIP booking calendar goes here (Calendly or Zoom Scheduler, connected to the founder's Zoom)."
+}

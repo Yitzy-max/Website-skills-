@@ -1,0 +1,38 @@
+---
+// HOMEPAGE · 06 WHY TRUST US — proof numbers + reviews. Edit ./content.json
+import c from './content.json';
+---
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{c.eyebrow}</span>
+      <h2>{c.headline}</h2>
+    </div>
+    <dl class="proof">
+      {c.proofPoints.map((p) => <div><dt>{p.value}</dt><dd>{p.label}</dd></div>)}
+    </dl>
+    <div class="grid">
+      {c.testimonials.map((t) => (
+        <figure class="card item">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>"{t.quote}"</blockquote>
+          <figcaption><strong>{t.name}</strong><span>{t.detail}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="cta"><a href={c.button.href} class="btn btn--primary">{c.button.label}</a></div>
+  </div>
+</section>
+<style>
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0 0 48px; text-align: center; }
+  .proof dt { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; color: var(--accent); }
+  .proof dd { margin: 0; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .item { margin: 0; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .stars { color: #f5b301; letter-spacing: 2px; }
+  blockquote { margin: 0; flex: 1; color: #d7dbe0; }
+  figcaption { display: flex; flex-direction: column; font-size: .9rem; }
+  figcaption span { color: var(--muted); }
+  .cta { text-align: center; margin-top: 48px; }
+  @media (max-width: 900px) { .grid, .proof { grid-template-columns: 1fr; } }
+</style>

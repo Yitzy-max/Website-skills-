@@ -1,0 +1,30 @@
+---
+// HOMEPAGE · 04 WHAT MAKES US DIFFERENT. Points in ./content.json
+import c from './content.json';
+---
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{c.eyebrow}</span>
+      <h2>{c.headline}</h2>
+      <p class="lead">{c.intro}</p>
+    </div>
+    <div class="grid">
+      {c.points.map((p) => (
+        <div class="card item">
+          <span class="num">{p.number}</span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .item { padding: 28px; }
+  .num { font-family: var(--font-display); color: var(--accent); font-weight: 800; font-size: 1.1rem; display: block; margin-bottom: 18px; }
+  .item p { color: var(--muted); margin: 0; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>

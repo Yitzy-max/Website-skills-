@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalPage from '../sections/05-pages/legal/LegalPage.astro';
+import { Content, frontmatter } from '../sections/05-pages/legal/terms.md';
+---
+<BaseLayout title={frontmatter.title}>
+  <LegalPage title={frontmatter.title} updated={frontmatter.updated}><Content /></LegalPage>
+</BaseLayout>

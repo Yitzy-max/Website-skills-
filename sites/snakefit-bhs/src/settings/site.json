@@ -1,0 +1,23 @@
+{
+  "_note": "Business-wide info. Change it here once and it updates everywhere (header, footer, contact page, SEO).",
+  "businessName": "SnakeFit × BHS",
+  "shortName": "SnakeFit",
+  "tagline": "Choose the coach you trust.",
+  "seoDescription": "Premium personal training. Meet our four coaches, compare packages, and book a free evaluation online.",
+  "founderName": "[Founder Name]",
+  "phone": "(000) 000-0000",
+  "email": "hello@example.com",
+  "address": "123 Main St, City, ST 00000",
+  "mapLink": "https://maps.google.com",
+  "hours": [
+    { "days": "Mon – Fri", "time": "5:00 AM – 10:00 PM" },
+    { "days": "Sat", "time": "7:00 AM – 6:00 PM" },
+    { "days": "Sun", "time": "8:00 AM – 2:00 PM" }
+  ],
+  "social": {
+    "instagram": "https://instagram.com/",
+    "tiktok": "",
+    "youtube": "",
+    "facebook": ""
+  }
+}

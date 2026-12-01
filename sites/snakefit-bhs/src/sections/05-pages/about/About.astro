@@ -1,0 +1,42 @@
+---
+// ABOUT PAGE · story, founder, facility. Text in ./content.json
+import c from './content.json';
+---
+<section class="section">
+  <div class="container prose">
+    <span class="eyebrow">About</span>
+    <h1>{c.headline}</h1>
+    <p class="lead">{c.intro}</p>
+    {c.story.map((p) => <p>{p}</p>)}
+  </div>
+</section>
+<section class="section section--alt" id="founder">
+  <div class="container grid">
+    {c.founder.photo ? <img src={c.founder.photo} alt={c.founder.name} class="img" /> : <div class="placeholder img">Founder photo</div>}
+    <div>
+      <span class="eyebrow">{c.founder.title}</span>
+      <h2>{c.founder.name}</h2>
+      <p class="lead">{c.founder.bio}</p>
+      <a href="/book#vip" class="btn btn--primary">Book a VIP Consultation</a>
+    </div>
+  </div>
+</section>
+<section class="section" id="facility">
+  <div class="container">
+    <span class="eyebrow">Facility</span>
+    <h2>{c.facility.headline}</h2>
+    <p class="lead">{c.facility.text}</p>
+    <div class="photos">
+      {c.facility.photos.length
+        ? c.facility.photos.map((p: string) => <img src={p} alt="Inside the gym" />)
+        : [1, 2, 3].map(() => <div class="placeholder">Gym photo</div>)}
+    </div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+  .img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .photos > * { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .photos { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,57 @@
+---
+// BOOKING · PATH A — pick a trainer, then their own calendar shows up.
+// Each trainer's calendar link is "bookingLink" in their profile.md
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import c from './content.json';
+const trainers = (await getCollection('trainers')).sort((a, b) => a.data.order - b.data.order);
+---
+<div class="path card" id="trainer-evaluation">
+  <span class="eyebrow">{c.label}</span>
+  <h2>{c.headline}</h2>
+  <p class="lead">{c.text}</p>
+
+  <div class="pick" role="tablist" aria-label="Choose a trainer">
+    {trainers.map((t, i) => (
+      <button class="pick-btn" role="tab" data-trainer={t.data.slug} aria-selected={i === 0 ? 'true' : 'false'}>
+        {t.data.portrait ? <Image src={t.data.portrait} alt="" width={96} height={96} /> : <span class="ph"></span>}
+        <span><strong>{t.data.name}</strong><small>{t.data.specialty}</small></span>
+      </button>
+    ))}
+  </div>
+
+  {trainers.map((t, i) => (
+    <div class="cal" data-panel={t.data.slug} hidden={i !== 0}>
+      {t.data.bookingLink
+        ? <iframe src={t.data.bookingLink} title={`Book with ${t.data.name}`} loading="lazy"></iframe>
+        : <div class="placeholder empty">📅 {t.data.name}'s booking calendar goes here<br /><small>{c.noCalendarText} <a href="/contact">Contact us</a></small></div>}
+    </div>
+  ))}
+</div>
+
+<script>
+  const root = document.getElementById('trainer-evaluation');
+  const btns = root?.querySelectorAll<HTMLButtonElement>('.pick-btn') ?? [];
+  const select = (slug: string) => {
+    btns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.trainer === slug)));
+    root?.querySelectorAll<HTMLElement>('.cal').forEach((p) => (p.hidden = p.dataset.panel !== slug));
+  };
+  btns.forEach((b) => b.addEventListener('click', () => select(b.dataset.trainer!)));
+  const fromUrl = new URLSearchParams(location.search).get('trainer');
+  if (fromUrl && [...btns].some((b) => b.dataset.trainer === fromUrl)) select(fromUrl);
+</script>
+
+<style>
+  .path { padding: clamp(24px, 4vw, 44px); scroll-margin-top: 100px; }
+  .pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0; }
+  .pick-btn { display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px; border-radius: 12px; cursor: pointer;
+    background: var(--bg-2); border: 2px solid var(--line); color: var(--text); font: inherit; }
+  .pick-btn[aria-selected='true'] { border-color: var(--accent); }
+  .pick-btn img, .ph { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--bg-3); }
+  .pick-btn strong { display: block; font-size: .95rem; }
+  .pick-btn small { color: var(--muted); font-size: .78rem; }
+  .cal iframe, .empty { width: 100%; height: 680px; border: 0; border-radius: var(--radius); background: #fff; }
+  .empty { background: none; height: 320px; padding: 24px; line-height: 1.8; }
+  .empty a { color: var(--accent); }
+  @media (max-width: 900px) { .pick { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,59 @@
+---
+// FOOTER — business info, link columns (./footer.json), hours, socials.
+import footer from './footer.json';
+import site from '../../../settings/site.json';
+const socials = Object.entries(site.social).filter(([, url]) => url);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="brand">
+      <a href="/" class="logo">{site.shortName}<span>× BHS</span></a>
+      <p class="muted">{site.tagline}</p>
+      <p class="muted small">
+        <a href={site.mapLink} target="_blank" rel="noopener">{site.address}</a><br />
+        <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <div class="socials">
+        {socials.map(([name, url]) => <a href={url} target="_blank" rel="noopener">{name}</a>)}
+      </div>
+    </div>
+
+    {footer.columns.map((col) => (
+      <div>
+        <h4>{col.title}</h4>
+        <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+    ))}
+
+    <div>
+      <h4>Hours</h4>
+      <ul class="hours">{site.hours.map((h) => <li><span>{h.days}</span><span>{h.time}</span></li>)}</ul>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>© {year} {site.businessName}. All rights reserved.</span>
+    <a href="/book" class="btn btn--primary">Book a Free Evaluation</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: #0a0c0e; border-top: 1px solid var(--line); padding: 72px 0 32px; font-size: .93rem; }
+  .grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; }
+  .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; text-decoration: none; }
+  .logo span { color: var(--accent); margin-left: 6px; }
+  .muted { color: var(--muted); }
+  .small { font-size: .9rem; line-height: 1.8; }
+  .small a, ul a { text-decoration: none; }
+  .small a:hover, ul a:hover { color: #fff; }
+  h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 16px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul a { color: #d7dbe0; }
+  .hours li { display: flex; justify-content: space-between; gap: 12px; color: #d7dbe0; }
+  .socials { display: flex; gap: 14px; text-transform: capitalize; }
+  .socials a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>

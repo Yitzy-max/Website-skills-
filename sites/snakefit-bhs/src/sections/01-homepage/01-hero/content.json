@@ -1,0 +1,17 @@
+{
+  "eyebrow": "Personal Training • [City]",
+  "headline": "A new way to choose your trainer.",
+  "subheadline": "Meet our coaches, see their real results, and pick the one who fits you. Your first evaluation is on us.",
+  "backgroundVideo": "",
+  "backgroundImage": "",
+  "buttons": [
+    { "label": "Meet Our Trainers", "href": "/trainers", "style": "primary" },
+    { "label": "Explore Packages", "href": "/packages", "style": "ghost" },
+    { "label": "Book a Free Evaluation", "href": "/book", "style": "ghost" }
+  ],
+  "stats": [
+    { "value": "4", "label": "Certified coaches" },
+    { "value": "500+", "label": "Clients trained" },
+    { "value": "4.9★", "label": "Google rating" }
+  ]
+}

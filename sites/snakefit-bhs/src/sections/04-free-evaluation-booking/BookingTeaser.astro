@@ -1,0 +1,21 @@
+---
+// Short "book now" band used at the bottom of the homepage (links to the full /book page).
+import c from './content.json';
+---
+<section class="section">
+  <div class="container">
+    <div class="band card">
+      <div><span class="eyebrow">{c.eyebrow}</span><h2>{c.headline}</h2><p class="lead">{c.intro}</p></div>
+      <div class="btn-row">
+        <a href="/book#trainer-evaluation" class="btn btn--primary">Book with a Trainer</a>
+        <a href="/book#vip" class="btn btn--ghost">VIP Consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .band { padding: clamp(28px, 5vw, 56px); display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap;
+    background: radial-gradient(600px 300px at 100% 0, rgba(210,63,83,.25), transparent 70%), var(--bg-3); }
+  .band h2 { margin-bottom: .3em; }
+  .band .lead { margin: 0; }
+</style>

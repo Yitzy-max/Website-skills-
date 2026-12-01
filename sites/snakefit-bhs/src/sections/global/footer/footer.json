@@ -1,0 +1,30 @@
+{
+  "_note": "Footer link columns. Add/remove links or whole columns here.",
+  "columns": [
+    {
+      "title": "Train With Us",
+      "links": [
+        { "label": "Our Trainers", "href": "/trainers" },
+        { "label": "Packages & Pricing", "href": "/packages" },
+        { "label": "Book a Free Evaluation", "href": "/book" },
+        { "label": "VIP Consultation", "href": "/book#vip" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About Us", "href": "/about" },
+        { "label": "The Gym", "href": "/about#facility" },
+        { "label": "Contact", "href": "/contact" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Terms & Conditions", "href": "/terms" },
+        { "label": "Privacy Policy", "href": "/privacy" },
+        { "label": "Liability Waiver", "href": "/waiver" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "headline": "Our Story",
+  "intro": "[One-line summary of why SnakeFit × BHS exists.]",
+  "story": [
+    "[How it started.]",
+    "[What the gym stands for and who it's for.]"
+  ],
+  "founder": {
+    "name": "[Founder Name]",
+    "title": "Founder & Head Coach",
+    "photo": "",
+    "bio": "[Founder bio, written in first person.]"
+  },
+  "facility": {
+    "headline": "The Gym",
+    "text": "[What's inside: equipment, space, recovery area, parking, etc.]",
+    "photos": []
+  }
+}

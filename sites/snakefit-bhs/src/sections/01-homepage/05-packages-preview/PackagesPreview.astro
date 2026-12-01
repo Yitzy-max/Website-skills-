@@ -1,0 +1,39 @@
+---
+// HOMEPAGE · 05 PACKAGES PREVIEW — short version of the 4 packages.
+// Package names/prices come from 03-packages-pricing/packages (edit them there, not here).
+import { getCollection } from 'astro:content';
+import c from './content.json';
+const packages = (await getCollection('packages')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="section">
+  <div class="container">
+    <div class="section-head head">
+      <div>
+        <span class="eyebrow">{c.eyebrow}</span>
+        <h2>{c.headline}</h2>
+      </div>
+      <a href={c.button.href} class="btn btn--ghost">{c.button.label}</a>
+    </div>
+    <div class="grid">
+      {packages.map((p) => (
+        <a href={`/packages#${p.id}`} class={`card item ${p.data.featured ? 'featured' : ''}`}>
+          <h3>{p.data.name}</h3>
+          <p>{p.data.shortDescription}</p>
+          <span class="price">{p.data.price}<small>{p.data.priceNote}</small></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .item { padding: 28px; text-decoration: none; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+  .item:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .item p { color: var(--muted); flex: 1; }
+  .featured { border-color: var(--accent); }
+  .price { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; }
+  .price small { font-family: var(--font-body); font-weight: 500; font-size: .85rem; color: var(--muted); margin-left: 4px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>

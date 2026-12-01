@@ -1,0 +1,32 @@
+---
+// HOMEPAGE · 01 HERO — the first thing people see. Text lives in ./content.json
+import c from './content.json';
+---
+<section class="hero">
+  {c.backgroundVideo && <video class="bg" src={c.backgroundVideo} autoplay muted loop playsinline></video>}
+  {!c.backgroundVideo && c.backgroundImage && <img class="bg" src={c.backgroundImage} alt="" />}
+  <div class="shade"></div>
+  <div class="container inner">
+    <span class="eyebrow">{c.eyebrow}</span>
+    <h1>{c.headline}</h1>
+    <p class="lead">{c.subheadline}</p>
+    <div class="btn-row">
+      {c.buttons.map((b) => <a href={b.href} class={`btn btn--${b.style}`}>{b.label}</a>)}
+    </div>
+    <dl class="stats">
+      {c.stats.map((s) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}
+    </dl>
+  </div>
+</section>
+<style>
+  .hero { position: relative; min-height: calc(100svh - 72px); display: flex; align-items: center; overflow: hidden;
+    background: radial-gradient(1200px 600px at 80% 10%, rgba(210,63,83,.22), transparent 60%), var(--bg); }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,16,19,.92) 30%, rgba(14,16,19,.4)); }
+  .inner { position: relative; padding-top: 80px; padding-bottom: 80px; }
+  h1 { max-width: 14ch; }
+  .lead { margin-bottom: 32px; }
+  .stats { display: flex; gap: 48px; flex-wrap: wrap; margin: 56px 0 0; }
+  .stats dt { font-family: var(--font-display); font-size: 2rem; font-weight: 800; }
+  .stats dd { margin: 0; color: var(--muted); font-size: .9rem; }
+</style>

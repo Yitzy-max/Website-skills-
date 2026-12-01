@@ -1,0 +1,41 @@
+---
+// CONTACT PAGE · form + business info. Form submissions are handled by Netlify Forms
+// (they show up in the Netlify dashboard and get emailed to the owner).
+import site from '../../../settings/site.json';
+---
+<section class="section">
+  <div class="container grid">
+    <div>
+      <span class="eyebrow">Contact</span>
+      <h1>Got a question?</h1>
+      <p class="lead">Send us a message and we'll get back to you within a day. Ready to start? <a href="/book">Book a free evaluation</a> instead.</p>
+      <ul class="info">
+        <li><strong>Call</strong><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></li>
+        <li><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><strong>Visit</strong><a href={site.mapLink} target="_blank" rel="noopener">{site.address}</a></li>
+      </ul>
+    </div>
+    <form class="card form" name="contact" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="contact" />
+      <p hidden><label>Leave empty <input name="company" /></label></p>
+      <label>Name<input name="name" required autocomplete="name" /></label>
+      <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
+      <label>What can we help with?<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn--primary" type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .lead a { color: var(--accent); }
+  .info { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 16px; }
+  .info li { display: flex; flex-direction: column; }
+  .info strong { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .info a { text-decoration: none; font-size: 1.1rem; }
+  .form { padding: 32px; display: grid; gap: 18px; }
+  label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; }
+  input, textarea { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); color: var(--text); }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; gap: 32px; } }
+</style>

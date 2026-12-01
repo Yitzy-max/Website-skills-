@@ -1,0 +1,29 @@
+---
+// Wraps every page: <head>, header, footer. Edit once, applies to all pages.
+import '../styles/global.css';
+import Header from '../sections/global/header/Header.astro';
+import Footer from '../sections/global/footer/Footer.astro';
+import site from '../settings/site.json';
+
+interface Props { title?: string; description?: string }
+const { title, description = site.seoDescription } = Astro.props;
+const fullTitle = title ? `${title} | ${site.businessName}` : `${site.businessName} | ${site.tagline}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Header />
+    <main><slot /></main>
+    <Footer />
+  </body>
+</html>

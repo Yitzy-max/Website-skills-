@@ -1,0 +1,23 @@
+---
+// HOMEPAGE · 02 FOUNDER VIDEO — founder intro + gym walkthrough. Paste the video link in ./content.json
+import c from './content.json';
+import VideoEmbed from '../../global/video/VideoEmbed.astro';
+---
+<section class="section section--alt" id="founder-video">
+  <div class="container grid">
+    <div>
+      <span class="eyebrow">{c.eyebrow}</span>
+      <h2>{c.headline}</h2>
+      <p class="lead">{c.text}</p>
+      <ul class="covers">{c.videoCovers.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <VideoEmbed src={c.videoUrl} poster={c.videoPoster} title="Founder introduction" placeholderText="Founder intro + gym walkthrough video" />
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: center; }
+  .covers { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; }
+  .covers li { padding-left: 22px; position: relative; color: #d0d4da; }
+  .covers li::before { content: ''; position: absolute; left: 0; top: .6em; width: 10px; height: 2px; background: var(--accent); }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; gap: 32px; } }
+</style>

@@ -1,0 +1,15 @@
+---
+// Builds one page per trainer folder automatically: /trainers/coach-one, /trainers/coach-two, ...
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TrainerProfile from '../../sections/02-trainer-marketplace/TrainerProfile.astro';
+
+export async function getStaticPaths() {
+  const trainers = await getCollection('trainers');
+  return trainers.map((trainer) => ({ params: { slug: trainer.data.slug }, props: { trainer } }));
+}
+const { trainer } = Astro.props;
+---
+<BaseLayout title={trainer.data.name} description={`${trainer.data.name}: ${trainer.data.specialty}. ${trainer.data.shortCredentials}. Book a free evaluation.`}>
+  <TrainerProfile trainer={trainer} />
+</BaseLayout>

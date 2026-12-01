@@ -1,0 +1,31 @@
+{
+  "_note": "Top menu. Items with 'children' become dropdowns. 'cta' is the highlighted button on the right.",
+  "items": [
+    {
+      "label": "Trainers",
+      "href": "/trainers",
+      "children": "AUTO_TRAINERS"
+    },
+    {
+      "label": "Packages",
+      "href": "/packages",
+      "children": [
+        { "label": "One-on-One Training", "href": "/packages#one-on-one" },
+        { "label": "Semi-Private Training", "href": "/packages#semi-private" },
+        { "label": "Group Classes / Bootcamps", "href": "/packages#group-classes-bootcamps" },
+        { "label": "VIP Coaching", "href": "/packages#vip-coaching" }
+      ]
+    },
+    {
+      "label": "About",
+      "href": "/about",
+      "children": [
+        { "label": "Our Story", "href": "/about" },
+        { "label": "Meet the Founder", "href": "/about#founder" },
+        { "label": "The Gym", "href": "/about#facility" }
+      ]
+    },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "cta": { "label": "Book a Free Evaluation", "href": "/book" }
+}

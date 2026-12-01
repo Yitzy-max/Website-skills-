@@ -1,0 +1,11 @@
+{
+  "eyebrow": "Our Approach",
+  "headline": "What makes our coaching different.",
+  "intro": "No cookie-cutter programs. Here's how we actually work with you.",
+  "points": [
+    { "number": "01", "title": "You pick your coach", "text": "See every trainer's background, results, and personality before you ever walk in." },
+    { "number": "02", "title": "A plan built for you", "text": "Your program starts from a free evaluation, not a template." },
+    { "number": "03", "title": "Progress you can see", "text": "We track your numbers and check in, so you always know where you stand." },
+    { "number": "04", "title": "Coaching beyond the gym", "text": "Nutrition guidance and support between sessions, not just reps and sets." }
+  ]
+}

@@ -1,0 +1,173 @@
+---
+// TRAINER MARKETPLACE · the full profile page layout (same design for all 4 trainers).
+// The actual info for each trainer is in trainers/trainer-N/profile.md
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import VideoEmbed from '../global/video/VideoEmbed.astro';
+
+interface Props { trainer: CollectionEntry<'trainers'> }
+const { trainer } = Astro.props;
+const t = trainer.data;
+const { Content: Bio } = await render(trainer);
+const allPackages = (await getCollection('packages')).sort((a, b) => a.data.order - b.data.order);
+const packages = allPackages.filter((p) => t.packages.includes(p.id));
+const bookHref = `/book?trainer=${t.slug}#trainer-evaluation`;
+---
+<!-- 1. Top: portrait + name + main buttons -->
+<section class="top">
+  <div class="container top-grid">
+    {t.portrait
+      ? <Image src={t.portrait} alt={t.name} width={800} height={1000} class="portrait" />
+      : <div class="placeholder portrait">Portrait photo</div>}
+    <div>
+      <a href="/trainers" class="back">← All trainers</a>
+      <span class="eyebrow">{t.specialty}</span>
+      <h1>{t.name}</h1>
+      <p class="lead">{t.shortCredentials}{t.yearsExperience ? ` • ${t.yearsExperience}+ years coaching` : ''}</p>
+      <div class="btn-row">
+        <a href={bookHref} class="btn btn--primary">Book a Free Evaluation with {t.name.split(' ')[0]}</a>
+        <a href="#packages" class="btn btn--ghost">See Packages</a>
+      </div>
+      <nav class="jump" aria-label="Profile sections">
+        <a href="#intro">Intro video</a><a href="#about">About</a><a href="#credentials">Credentials</a>
+        <a href="#results">Results</a><a href="#reviews">Reviews</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Intro video (most important) -->
+<section class="section section--alt" id="intro">
+  <div class="container narrow">
+    <span class="eyebrow">Meet {t.name.split(' ')[0]}</span>
+    <h2>Get to know your coach.</h2>
+    <VideoEmbed src={t.introVideo} title={`${t.name} introduction`} placeholderText={`${t.name} intro video`} />
+  </div>
+</section>
+
+<!-- 3. Bio + specialties -->
+<section class="section" id="about">
+  <div class="container two">
+    <div class="prose"><span class="eyebrow">Background</span><h2>My story</h2><Bio /></div>
+    <aside class="card side">
+      <h3>Specialties</h3>
+      <ul class="tags">{t.specialties.map((s) => <li>{s}</li>)}</ul>
+    </aside>
+  </div>
+</section>
+
+<!-- 4. Credentials -->
+<section class="section section--alt" id="credentials">
+  <div class="container">
+    <span class="eyebrow">Verified</span><h2>Certifications & credentials</h2>
+    <ul class="creds">{t.credentials.map((c) => <li class="card">✓ {c}</li>)}</ul>
+  </div>
+</section>
+
+<!-- 5. Training photos -->
+<section class="section" id="photos">
+  <div class="container">
+    <span class="eyebrow">On the floor</span><h2>Training with {t.name.split(' ')[0]}</h2>
+    <div class="photos">
+      {t.trainingPhotos.length
+        ? t.trainingPhotos.map((p) => <Image src={p} alt={`${t.name} training a client`} width={600} height={600} class="tp" />)
+        : [1, 2, 3].map(() => <div class="placeholder tp">Training photo</div>)}
+    </div>
+  </div>
+</section>
+
+<!-- 6. Client results -->
+<section class="section section--alt" id="results">
+  <div class="container">
+    <span class="eyebrow">Real results</span><h2>Client transformations</h2>
+    <p class="note">Shared with each client's permission.</p>
+    <div class="results">
+      {t.results.map((r) => (
+        <article class="card result">
+          <div class="ba">
+            {r.before ? <Image src={r.before} alt={`${r.client} before`} width={400} height={500} /> : <div class="placeholder">Before</div>}
+            {r.after ? <Image src={r.after} alt={`${r.client} after`} width={400} height={500} /> : <div class="placeholder">After</div>}
+          </div>
+          <h3>{r.client}</h3><p>{r.summary}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 7. Reviews -->
+<section class="section" id="reviews">
+  <div class="container">
+    <span class="eyebrow">Reviews</span><h2>What clients say</h2>
+    <div class="reviews">
+      {t.reviews.map((r) => (
+        <figure class="card review">
+          <div class="stars">{'★'.repeat(r.stars)}</div>
+          <blockquote>"{r.quote}"</blockquote>
+          <figcaption>{r.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 8. Packages + booking -->
+<section class="section section--alt" id="packages">
+  <div class="container">
+    <span class="eyebrow">Train with {t.name.split(' ')[0]}</span><h2>Packages</h2>
+    <div class="pk">
+      {packages.map((p) => (
+        <a href={`/packages#${p.id}`} class="card pk-item">
+          <h3>{p.data.name}</h3><p>{p.data.shortDescription}</p>
+          <strong>{p.data.price} <small>{p.data.priceNote}</small></strong>
+        </a>
+      ))}
+    </div>
+    <div class="final card">
+      <div><h3>Not sure yet? Start with a free evaluation.</h3><p>Meet {t.name.split(' ')[0]}, talk through your goals, no pressure.</p></div>
+      <a href={bookHref} class="btn btn--primary">Book Free Evaluation</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .top { padding: 56px 0 72px; }
+  .top-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  .back { display: inline-block; color: var(--muted); text-decoration: none; margin-bottom: 24px; font-size: .9rem; }
+  .lead { margin-bottom: 28px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 32px; font-size: .9rem; }
+  .jump a { color: var(--muted); text-decoration: none; }
+  .jump a:hover { color: #fff; }
+  .narrow { max-width: 960px; }
+  .two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; }
+  .side { padding: 28px; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { background: var(--bg-2); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: .88rem; }
+  .creds { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .creds li { padding: 18px 20px; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tp { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+  .note { color: var(--muted); font-size: .9rem; margin-top: -12px; }
+  .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; margin-top: 24px; }
+  .result { padding: 16px; }
+  .result p { color: var(--muted); margin: 0; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .ba > * { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+  .reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .review { margin: 0; padding: 26px; }
+  .stars { color: #f5b301; margin-bottom: 12px; }
+  blockquote { margin: 0 0 14px; color: #d7dbe0; }
+  figcaption { color: var(--muted); font-size: .9rem; }
+  .pk { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .pk-item { padding: 24px; text-decoration: none; }
+  .pk-item:hover { border-color: var(--accent); }
+  .pk-item p { color: var(--muted); }
+  .pk-item small { color: var(--muted); font-weight: 400; }
+  .final { margin-top: 32px; padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; border-color: var(--accent); }
+  .final p { color: var(--muted); margin: 0; }
+  @media (max-width: 900px) {
+    .top-grid, .two { grid-template-columns: 1fr; gap: 32px; }
+    .photos { grid-template-columns: 1fr 1fr; }
+  }
+</style>
